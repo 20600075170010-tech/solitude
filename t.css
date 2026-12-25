@@ -1,0 +1,1180 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --primary: #315f70;
+    --primary-dark: #234653;
+    --secondary: #7da395;
+    --accent: #d7ae78;
+
+    --background: #f5f8f6;
+    --surface: #ffffff;
+    --surface-soft: #edf4f0;
+
+    --text: #26383b;
+    --muted: #718184;
+    --border: #dce6e1;
+
+    --shadow: 0 8px 28px rgba(35, 70, 83, 0.08);
+    --shadow-hover: 0 15px 35px rgba(35, 70, 83, 0.15);
+
+    --radius: 18px;
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 18px 7%;
+
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-mark {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 16px;
+
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+.brand-tagline {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.header-nav a {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+
+    position: relative;
+}
+
+.header-nav a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--secondary);
+    transition: width var(--transition);
+}
+
+.header-nav a:hover {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+.header-nav a:hover::after {
+    width: 100%;
+}
+
+/* =========================================
+   3. MAIN CONTENT
+========================================= */
+
+main {
+    max-width: 1250px;
+    margin: 45px auto;
+    padding: 0 30px;
+}
+
+section {
+    margin-bottom: 65px;
+}
+
+/* =========================================
+   4. HEADINGS AND TEXT
+========================================= */
+
+h1, h2, h3, h4 {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--primary-dark);
+    line-height: 1.35;
+}
+
+h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+h4 {
+    font-size: 21px;
+}
+
+p {
+    font-size: 16px;
+    margin: 12px 0;
+    color: var(--text);
+}
+
+h1:hover, h2:hover, h3:hover {
+    color: var(--secondary);
+    transition: var(--transition);
+}
+
+/* =========================================
+   5. MAIN IMAGE
+========================================= */
+
+#main-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+
+    border-radius: 0 0 30px 30px;
+}
+
+/* =========================================
+   6. HERO SECTION
+========================================= */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+    gap: 45px;
+
+    padding: 45px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+}
+
+.hero-copy {
+    padding: 10px;
+}
+
+.eyebrow {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero-lead {
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+#side-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+
+    transition: transform 0.5s ease;
+}
+
+#side-image:hover {
+    transform: scale(1.025);
+}
+
+/* =========================================
+   7. BUTTONS
+========================================= */
+
+.primary-button {
+    display: inline-block;
+
+    margin-top: 22px;
+    padding: 13px 25px;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    box-shadow: 0 5px 15px rgba(49, 95, 112, 0.2);
+
+    transition: var(--transition);
+}
+
+.primary-button:hover {
+    background: var(--primary-dark);
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadow-hover);
+    text-decoration: none;
+}
+
+/* =========================================
+   8. INTRODUCTION SECTION
+========================================= */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+
+    align-items: start;
+    margin-top: 50px;
+}
+
+.intro-grid article,
+.fact-card {
+    padding: 30px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.fact-card {
+    border-top: 5px solid var(--secondary);
+}
+
+.fact-card span {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.fact-card strong {
+    display: block;
+    margin-top: 12px;
+
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: var(--primary-dark);
+}
+
+/* =========================================
+   9. CAUSES SECTION
+========================================= */
+
+#causes-section {
+    margin: 60px 0;
+}
+
+#causes-main-title {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: bold;
+
+    text-align: center;
+    color: var(--primary-dark);
+
+    margin-bottom: 35px;
+}
+
+#cause-1,
+#cause-2,
+#cause-3 {
+    padding: 25px 30px;
+    margin-bottom: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--secondary);
+
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+}
+
+#cause-1:hover,
+#cause-2:hover,
+#cause-3:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+#cause-title-1,
+#cause-title-2,
+#cause-title-3 {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+#cause-description-1,
+#cause-description-2,
+#cause-description-3 {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* =========================================
+   10. STORY CARDS
+========================================= */
+
+.story-section {
+    margin-top: 60px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.story-card {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
+
+    transition: transform var(--transition),
+                box-shadow var(--transition);
+}
+
+.story-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.story-card img,
+.story-card svg {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.story-copy {
+    padding: 23px;
+}
+
+.story-copy h3 {
+    color: var(--primary);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.story-copy p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* =========================================
+   11. STORIES PAGE
+========================================= */
+
+#stories {
+    padding: 35px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+#stories h3 {
+    color: var(--primary-dark);
+    font-size: 28px;
+}
+
+#stories p {
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   12. SUPPORT SECTION
+========================================= */
+
+.support-section {
+    padding: 40px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+}
+
+.support-list p {
+    padding: 20px;
+
+    background: var(--surface-soft);
+    border-radius: 12px;
+
+    margin: 18px 0;
+
+    transition: var(--transition);
+}
+
+.support-list p:hover {
+    background: #e2eee8;
+    transform: translateX(6px);
+}
+
+.support-list strong {
+    display: block;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.support-list span {
+    display: block;
+    color: var(--muted);
+}
+
+/* =========================================
+   13. PERSPECTIVES TABLE
+========================================= */
+
+#perspectives {
+    padding: 30px;
+
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    overflow-x: auto;
+}
+
+#perspectives table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+
+    background: white;
+}
+
+#perspectives th {
+    padding: 18px;
+
+    background: var(--primary);
+    color: white;
+
+    font-size: 16px;
+    text-align: left;
+}
+
+#perspectives td {
+    padding: 18px;
+
+    border: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+}
+
+#perspectives tr:nth-child(even) {
+    background: var(--surface-soft);
+}
+
+#perspectives tr:hover {
+    background: #e6f0eb;
+}
+
+/* =========================================
+   14. COMMENT SECTION
+========================================= */
+
+#comment-section {
+    width: 88%;
+    max-width: 950px;
+
+    margin: 80px auto;
+    padding: 40px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+}
+
+#comment-main-title {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+#comment-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+#comment-input-area {
+    margin-top: 30px;
+}
+
+#comment-name,
+#comment-message {
+    display: block;
+    width: 100%;
+
+    padding: 15px;
+    margin-bottom: 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--background);
+
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+    transition: var(--transition);
+}
+
+#comment-name:focus,
+#comment-message:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(125, 163, 149, 0.15);
+}
+
+#comment-message {
+    min-height: 140px;
+    resize: vertical;
+}
+
+#comment-submit {
+    padding: 13px 28px;
+
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#comment-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+#comments-heading {
+    margin-top: 40px;
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+.comment-card {
+    padding: 20px;
+    margin-top: 18px;
+
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.comment-user {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.comment-text {
+    color: var(--muted);
+}
+
+/* =========================================
+   15. CREDITS / REFERENCES PAGE
+========================================= */
+
+.references,
+.credits-section {
+    max-width: 1000px;
+
+    margin: 50px auto;
+    padding: 40px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.references h1,
+.credits-section h1 {
+    font-size: 34px;
+}
+
+.references .intro {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.reference-list p {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.reference-list a {
+    display: block;
+    margin-top: 8px;
+}
+
+.back-home {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+footer {
+    padding: 30px;
+
+    margin-top: 60px;
+
+    background: var(--primary-dark);
+    color: white;
+
+    text-align: center;
+    font-size: 14px;
+}
+
+footer p {
+    color: #e2eeea;
+}
+
+/* =========================================
+   17. WAVE BACKGROUND
+========================================= */
+
+.wave-background {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    z-index: -1;
+
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #eff6f2 55%,
+        #dce9e5 100%
+    );
+
+    clip-path: ellipse(110% 75% at 50% 100%);
+}
+
+/* =========================================
+   18. IMAGE AND TEXT EFFECTS
+========================================= */
+
+figcaption {
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+p, span, strong, figcaption {
+    transition: color var(--transition);
+}
+
+.story-card img {
+    transition: transform 0.5s ease;
+}
+
+.story-card:hover img {
+    transform: scale(1.04);
+}
+
+/* =========================================
+   19. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #side-image {
+        height: 350px;
+    }
+
+}
+
+/* =========================================
+   20. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .site-header {
+        padding: 15px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .brand-tagline {
+        font-size: 11px;
+    }
+
+    .header-nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .header-nav a {
+        font-size: 12px;
+    }
+
+    #main-image {
+        height: 200px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .hero {
+        padding: 20px;
+        gap: 22px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    #side-image {
+        height: 260px;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card svg,
+    .story-card img {
+        height: 210px;
+    }
+
+    #causes-main-title {
+        font-size: 27px;
+    }
+
+    #cause-1,
+    #cause-2,
+    #cause-3 {
+        padding: 20px;
+    }
+
+    .support-section {
+        padding: 22px;
+    }
+
+    #stories {
+        padding: 22px;
+        margin: 15px 0;
+    }
+
+    #perspectives {
+        padding: 15px;
+    }
+
+    #comment-section {
+        width: 94%;
+        padding: 22px;
+        margin: 45px auto;
+    }
+
+    #comment-main-title {
+        font-size: 26px;
+    }
+
+    .references,
+    .credits-section {
+        margin: 20px 15px;
+        padding: 22px;
+    }
+
+    footer {
+        padding: 22px;
+    }
+
+}
+
+/* PERSPECTIVES SECTION */
+
+.perspective {
+    margin: 70px auto;
+    padding: 40px 25px;
+    background: linear-gradient(135deg, #f0f7ff, #ffffff);
+    border-radius: 20px;
+}
+
+/* Heading */
+
+.perspective-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 40px;
+}
+
+.perspective-label {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #4779b8;
+}
+
+.perspective-heading h2 {
+    font-size: 34px;
+    color: #164e75;
+    border: none;
+    margin-bottom: 15px;
+}
+
+.perspective-intro {
+    font-size: 16px;
+    color: #617386;
+    line-height: 1.8;
+}
+
+/* Cards layout */
+
+.perspective-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Individual cards */
+
+.perspective-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #dce8f3;
+    box-shadow: 0 5px 18px rgba(30, 70, 110, 0.07);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.perspective-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(30, 70, 110, 0.14);
+}
+
+/* Icons */
+
+.perspective-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    background: #eaf3ff;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+/* Card headings */
+
+.perspective-card h3 {
+    font-size: 23px;
+    color: #164e75;
+    margin: 0 0 10px;
+    font-weight: bold;
+}
+
+.perspective-description {
+    font-size: 14px;
+    color: #718096;
+    line-height: 1.7;
+    min-height: 48px;
+}
+
+/* Divider */
+
+.perspective-divider {
+    height: 2px;
+    background: #e5edf5;
+    margin: 20px 0;
+}
+
+/* Challenges */
+
+.perspective-card h4 {
+    font-size: 16px;
+    color: #3366cc;
+    margin-bottom: 15px;
+}
+
+.perspective-card ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.perspective-card li {
+    font-size: 14px;
+    color: #526575;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+/* Different card accents */
+
+.elder-card {
+    border-top: 5px solid #d4a373;
+}
+
+.family-card {
+    border-top: 5px solid #6096ba;
+}
+
+.society-card {
+    border-top: 5px solid #6b9b78;
+}
+
+/* Bottom message */
+
+.perspective-message {
+    margin-top: 35px;
+    padding: 28px;
+    text-align: center;
+    background: #164e75;
+    color: white;
+    border-radius: 15px;
+}
+
+.perspective-message h3 {
+    color: #ffffff;
+    font-size: 23px;
+    margin-top: 0;
+}
+
+.perspective-message p {
+    color: #e2edf7;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 10px auto 0;
+}
+
+/* Tablet */
+
+@media (max-width: 800px) {
+    .perspective-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+    .perspective {
+        padding: 25px 15px;
+    }
+
+    .perspective-container {
+        grid-template-columns: 1fr;
+    }
+
+    .perspective-heading h2 {
+        font-size: 27px;
+    }
+
+    .perspective-card {
+        padding: 22px;
+    }
+}
+/* Overall text */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Main headings */
+h1 {
+    font-size: 40px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+h4 {
+    font-size: 18px;
+}
+
+/* Paragraphs */
+p {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Navigation */
+.header-nav a {
+    font-size: 15px;
+}
+
+/* Perspectives cards */
+#perspectives .perspective-card h3 {
+    font-size: 23px;
+}
+
+#perspectives .perspective-card p,
+#perspectives .perspective-card li {
+    font-size: 15px;
+}
+
+/* Buttons */
+.primary-button {
+    font-size: 16px;
+}
